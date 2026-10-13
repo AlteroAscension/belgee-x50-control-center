@@ -4,9 +4,16 @@
 
 - [x] responsive navigation;
 - [x] shared visual language;
+- [x] ownership overview: mileage history and fuel expenses;
+- [x] persistent refueling journal and full-to-full consumption;
+- [x] remove unimplemented navigation/simulator placeholders from the menu;
 - [x] live-capable vehicle overview;
 - [x] desktop, tablet and phone breakpoints;
 - [ ] visual validation in Home Assistant Ingress on all three sizes.
+
+The `0.3.0` UI has local browser validation at desktop, tablet and phone sizes,
+including an Ingress-like URL prefix. Validation on an installed HA instance
+remains pending.
 
 ## 2. Read-only live state
 

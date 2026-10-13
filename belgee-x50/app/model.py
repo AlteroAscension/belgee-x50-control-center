@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
+import math
 from typing import Any
 
 
@@ -13,15 +14,19 @@ def _value(entity: dict[str, Any], default: Any = None) -> Any:
 
 def _number(value: Any) -> float | None:
     try:
-        return float(value)
+        number = float(value)
+        return number if math.isfinite(number) else None
     except (TypeError, ValueError):
         return None
 
 
-def project_states(states: list[dict[str, Any]]) -> dict[str, Any]:
+def project_states(states: list[dict[str, Any]], registry: list[dict[str, Any]] | None = None) -> dict[str, Any]:
     """Project HA entity states into a stable, small frontend document."""
     by_unique: dict[str, dict[str, Any]] = {}
     by_id = {str(item.get("entity_id")): item for item in states}
+    for entry in registry or []:
+        if entry.get("platform") == "belgee_x50" and entry.get("entity_id") in by_id:
+            by_unique[str(entry.get("unique_id", ""))] = by_id[entry["entity_id"]]
     for item in states:
         unique = item.get("attributes", {}).get("unique_id")
         if unique:
@@ -36,12 +41,12 @@ def project_states(states: list[dict[str, Any]]) -> dict[str, Any]:
                 return by_id[entity_id]
         return {}
 
-    speed = find("_vehicle_speed_kmh")
+    speed = find("_vehicle_speed_kmh", ("sensor.belgee_x50_speed", "sensor.x50_speed"))
     odometer = find(
-        "_vehicle_odometer_km", ("sensor.belgee_x50_x50_odometer",)
+        "_vehicle_odometer_km", ("sensor.belgee_x50_odometer", "sensor.belgee_x50_x50_odometer", "sensor.x50_odometer")
     )
     remaining_range = find(
-        "_vehicle_range_km", ("sensor.belgee_x50_x50_range",)
+        "_vehicle_range_km", ("sensor.belgee_x50_range", "sensor.belgee_x50_x50_range", "sensor.x50_range")
     )
     ignition = find("_vehicle_ignition", ("sensor.x50_ignition",))
     tracker = find("_vehicle_location", ("device_tracker.x50_gps",))
@@ -65,6 +70,7 @@ def project_states(states: list[dict[str, Any]]) -> dict[str, Any]:
         "observed_at": datetime.now(timezone.utc).isoformat(),
         "available": bool(updated_values),
         "vehicle": {
+            "odometer_entity_id": odometer.get("entity_id"),
             "speed_kmh": _number(_value(speed)),
             "odometer_km": _number(_value(odometer)),
             "range_km": _number(_value(remaining_range)),

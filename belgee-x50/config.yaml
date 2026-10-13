@@ -1,7 +1,7 @@
 name: "Belgee X50 Control Center"
 slug: "belgee_x50_control_center"
-version: "0.2.1"
-description: "Responsive Belgee X50 live state and diagnostics application"
+version: "0.3.0"
+description: "Belgee X50 mileage statistics, refueling journal and diagnostics"
 url: "https://github.com/AlteroAscension/belgee-x50-control-center"
 arch:
   - amd64

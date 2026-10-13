@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="ru">
 <head>
   <meta charset="utf-8">
@@ -11,71 +11,62 @@
 <body>
   <div class="app-shell">
     <aside class="sidebar">
-      <div class="brand">
-        <span class="brand-mark">X50</span>
-        <span><b>Belgee</b><small>Control Center</small></span>
-      </div>
-      <nav id="nav">
+      <div class="brand"><span class="brand-mark">X50</span><span><b>Belgee</b><small>Control Center</small></span></div>
+      <nav id="nav" aria-label="Разделы">
         <button class="active" data-page="overview"><i>⌂</i><span>Обзор</span></button>
-        <button data-page="navigation"><i>➤</i><span>Навигация</span></button>
-        <button data-page="trips"><i>⌁</i><span>Поездки</span></button>
-        <button data-page="simulator"><i>◎</i><span>Симулятор</span></button>
+        <button data-page="fuel"><i>◉</i><span>Заправки</span></button>
+        <button data-page="trips"><i>⌁</i><span>Траектории</span></button>
         <button data-page="devices"><i>◈</i><span>Устройства</span></button>
       </nav>
-      <div class="alpha-label">PREVIEW 0.1 · READ ONLY</div>
+      <div class="alpha-label">PREVIEW 0.3 · ЖУРНАЛ АВТОМОБИЛЯ</div>
     </aside>
-
     <main>
-      <header>
-        <div>
-          <p class="eyebrow">BELGEE X50</p>
-          <h1 id="page-title">Обзор</h1>
-        </div>
-        <div id="connection" class="connection waiting"><span></span>Подключение…</div>
-      </header>
-
+      <header><div><p class="eyebrow">BELGEE X50</p><h1 id="page-title">Обзор</h1></div><div id="connection" class="connection waiting"><span></span>Подключение…</div></header>
       <section id="overview" class="page active">
-        <div class="hero card">
-          <div>
-            <p class="muted">Текущее состояние</p>
-            <div class="hero-speed"><strong id="speed">—</strong><span>км/ч</span></div>
-            <div class="hero-meta">
-              <span><b id="odometer">—</b> км пробег</span>
-              <span><b id="range">—</b> км запас</span>
-              <span><b id="ignition">—</b> зажигание</span>
-            </div>
-          </div>
-          <div class="car-visual" aria-label="Belgee X50">
-            <div class="car-glow"></div>
-            <div class="car-body">X50</div>
-          </div>
+        <div class="card ownership-head">
+          <div><p class="muted">Общий пробег автомобиля</p><div class="odometer-value"><strong id="odometer">—</strong><span>км</span></div><small id="last-updated" class="muted">Нет данных</small></div>
+          <div class="range-summary"><span class="muted">Запас хода</span><b><span id="range">—</span> км</b><small class="muted">Последние данные автомобиля</small></div>
         </div>
         <div class="metric-grid">
-          <article class="card metric"><p>Маршрут</p><strong id="route-progress">—</strong><small>пройдено</small></article>
-          <article class="card metric"><p>FakeGPS</p><strong id="fake-gps">—</strong><small>Navigation</small></article>
-          <article class="card metric"><p>Положение</p><strong id="position">—</strong><small>последняя координата</small></article>
+          <article class="card metric"><p>Пробег за период</p><strong><span id="period-mileage">—</span> км</strong><small>по сохранённым показаниям одометра</small></article>
+          <article class="card metric"><p>Измеренный расход</p><strong><span id="fuel-average">—</span> л/100 км</strong><small>по всем интервалам между полными баками</small></article>
+          <article class="card metric"><p>Расходы на топливо</p><strong id="fuel-costs">—</strong><small>по всему журналу заправок</small></article>
         </div>
-        <div class="card component-card">
-          <div class="section-head"><div><p class="eyebrow">СВЯЗЬ</p><h2>Компоненты</h2></div><small id="last-updated">Нет данных</small></div>
-          <div id="component-list" class="component-list"></div>
+        <div class="card history-card">
+          <div class="section-head"><div><p class="eyebrow">ИСТОРИЯ</p><h2>Пробег по дням</h2></div><label class="period-label">Период <select id="mileage-period"><option value="7">7 дней</option><option value="30" selected>30 дней</option><option value="90">90 дней</option></select></label></div>
+          <p id="mileage-note" class="muted" role="status">Загрузка истории…</p>
+          <div id="mileage-chart" class="mileage-chart" aria-label="Пробег по дням"></div>
+          <details><summary>Показания по дням</summary><div id="mileage-table" class="table-scroll"></div></details>
         </div>
+        <div class="card journal-intro"><h2>Расход начинается с заправок</h2><p id="fuel-overview-note" class="muted">Добавьте заправки с показаниями одометра. Для расчёта расхода нужны две заправки до полного бака.</p><button class="primary" id="open-fuel">Открыть журнал заправок</button></div>
       </section>
-
-      <section id="navigation" class="page">
-        <div class="empty-state card"><i>➤</i><h2>Навигация</h2><p>Live MapKit state появится здесь после подключения Integration → Control Center transport.</p><span>Следующий этап</span></div>
+      <section id="fuel" class="page">
+        <div class="card fuel-form-card">
+          <div class="section-head"><div><p class="eyebrow">ЖУРНАЛ</p><h2 id="fuel-form-title">Добавить заправку</h2></div></div>
+          <form id="fuel-form">
+            <div class="form-grid">
+              <label>Дата<input id="fuel-date" name="date" type="date" required></label>
+              <label>Одометр, км<input name="odometer_km" type="number" min="0" max="10000000" step="0.001" required></label>
+              <label>Заправлено, л<input name="liters" type="number" min="0.01" max="1000" step="0.001" required></label>
+              <label>Стоимость, всего<input name="cost" type="number" min="0" max="10000000" step="0.01" placeholder="Необязательно"></label>
+              <label>Валюта<select name="currency"><option>RUB</option><option>BYN</option><option>EUR</option><option>USD</option></select></label>
+              <label>Примечание<input name="note" maxlength="300" placeholder="АЗС, марка топлива…"></label>
+            </div>
+            <label class="checkbox-label"><input name="full_tank" type="checkbox"> До полного бака</label>
+            <div class="form-actions"><button class="primary" type="submit">Сохранить заправку</button><button id="cancel-edit" type="button" hidden>Отменить редактирование</button><span id="fuel-message" role="status"></span></div>
+          </form>
+        </div>
+        <div class="card history-card"><h2>Мои заправки</h2><p id="fuel-summary" class="muted"></p><div id="fuel-list" class="table-scroll"></div></div>
+        <div class="card history-card"><h2>Расход между полными баками</h2><p class="muted">Литры всех доливов после первого полного бака, включая следующую заправку до полного, делятся на пройденный пробег. Первая заправка в расход не входит. Незавершённый интервал пока не учитывается.</p><div id="fuel-intervals" class="table-scroll"></div></div>
       </section>
       <section id="trips" class="page">
-        <div class="trips-layout"><div class="card trip-list-card"><div class="section-head"><div><p class="eyebrow">STEERING · CAN</p><h2>Траектории поездок</h2></div></div><div id="trajectory-list" class="trajectory-list"><p class="muted">Нет сохранённых траекторий</p></div></div><div class="card trip-map-card"><div id="trajectory-map" aria-label="Карта траектории"></div><p id="trajectory-note" class="muted">Выберите поездку. Разрывы телеметрии отображаются отдельными линиями.</p></div></div>
-        <div class="empty-state card"><i>⌁</i><h2>История поездок</h2><p>Хранилище поездок и revisions будет перенесено из проверенного simulator add-on без смешивания ГУ и AVD.</p><span>Следующий этап</span></div>
-      </section>
-      <section id="simulator" class="page">
-        <div class="empty-state card"><i>◎</i><h2>Симулятор</h2><p>Существующий симулятор остаётся рабочим. Миграция начнётся после read-only проверки новой интеграции.</p><span>Legacy работает параллельно</span></div>
+        <p class="muted">Сохранённые траектории Navigation. Это записи геометрии, а не полный журнал всех поездок автомобиля.</p>
+        <div class="trips-layout"><div class="card trip-list-card"><div class="section-head"><h2>Траектории</h2></div><div id="trajectory-list" class="trajectory-list"><p class="muted">Нет сохранённых траекторий</p></div></div><div class="card trip-map-card"><div id="trajectory-map" aria-label="Карта траектории"></div><p id="trajectory-note" class="muted">Выберите сохранённую траекторию.</p></div></div>
       </section>
       <section id="devices" class="page">
-        <div class="card component-card">
-          <div class="section-head"><div><p class="eyebrow">ДИАГНОСТИКА</p><h2>Устройства</h2></div></div>
-          <div id="device-details" class="device-details"></div>
-        </div>
+        <div class="card component-card"><div class="section-head"><h2>Компоненты</h2></div><div id="component-list" class="component-list"></div></div>
+        <div class="metric-grid"><article class="card metric"><p>Текущая скорость</p><strong><span id="speed">—</span> км/ч</strong><small>последняя телеметрия</small></article><article class="card metric"><p>Зажигание</p><strong id="ignition">—</strong></article><article class="card metric"><p>FakeGPS</p><strong id="fake-gps">—</strong></article></div>
+        <div class="card component-card"><h2>Навигация и подключение</h2><p class="muted">Прогресс маршрута: <span id="route-progress">—</span></p><p class="muted">Последняя координата: <span id="position">—</span></p><div id="device-details" class="device-details"></div></div>
       </section>
     </main>
   </div>

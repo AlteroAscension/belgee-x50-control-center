@@ -102,7 +102,7 @@ h1 { font-size: clamp(28px, 3vw, 40px); margin-bottom: 0; letter-spacing: -.04em
   .sidebar { position: fixed; z-index: 10; top: auto; bottom: 0; width: 100%; height: 70px; padding: 7px 12px;
     border-right: 0; border-top: 1px solid var(--line); }
   .brand, .alpha-label { display: none; }
-  nav { grid-template-columns: repeat(5, 1fr); gap: 2px; }
+  nav { grid-template-columns: repeat(4, 1fr); gap: 2px; }
   nav button { display: grid; place-items: center; gap: 0; padding: 4px; min-height: 56px; font-size: 10px; }
   nav button i { font-size: 19px; }
   main { padding-top: 20px; }
@@ -110,6 +110,48 @@ h1 { font-size: clamp(28px, 3vw, 40px); margin-bottom: 0; letter-spacing: -.04em
   .car-visual { min-height: 140px; }
   .component-list { grid-template-columns: repeat(2, 1fr); }
   .trips-layout { grid-template-columns:1fr; }
+}
+.ownership-head { display:flex; justify-content:space-between; align-items:center; gap:24px; padding:30px; }
+.odometer-value { display:flex; align-items:baseline; gap:12px; margin-bottom:16px; }
+.odometer-value strong { font-size:clamp(32px,5vw,54px); letter-spacing:-.04em; }
+.odometer-value span { color:var(--muted); }
+.range-summary { display:grid; gap:10px; }
+.range-summary b { font-size:24px; }
+.history-card,.journal-intro,.fuel-form-card { padding:26px; margin-top:16px; }
+.history-card p,.journal-intro p { line-height:1.6; }
+.history-card .section-head { gap:16px; flex-wrap:wrap; margin-bottom:20px; }
+select,input { font:inherit; color:var(--text); background:var(--surface-2); border:1px solid #475663; border-radius:9px; padding:11px; min-width:0; }
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.primary { background:var(--accent); color:#07110e; font-weight:700; border:0; border-radius:10px; padding:12px 18px; cursor:pointer; }
+.period-label { display:flex; align-items:center; gap:10px; color:var(--muted); }
+.mileage-chart { height:180px; display:flex; align-items:stretch; gap:5px; overflow-x:auto; padding:12px 0 25px; }
+.bar-column { min-width:13px; flex:1; display:flex; flex-direction:column; justify-content:flex-end; position:relative; }
+.bar { background:var(--accent); border-radius:4px 4px 0 0; flex-shrink:0; }
+.bar.missing { background:#56616b; }
+.bar-column small { position:absolute; bottom:-21px; font-size:10px; color:var(--muted); }
+details { margin-top:16px; } summary { cursor:pointer; color:var(--muted); }
+.table-scroll { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; font-size:14px; }
+td,th { text-align:left; padding:14px 10px; border-bottom:1px solid var(--line); white-space:nowrap; }
+th { color:var(--muted); font-weight:500; }
+td small { display:block; color:var(--muted); white-space:normal; max-width:260px; overflow-wrap:anywhere; }
+.form-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin-top:24px; }
+.form-grid label { display:grid; gap:8px; color:var(--muted); font-size:14px; }
+.checkbox-label { display:flex; align-items:center; gap:10px; margin:22px 0; }
+.checkbox-label input { width:20px; height:20px; accent-color:var(--accent); }
+.form-actions { display:flex; align-items:center; flex-wrap:wrap; gap:12px; }
+.row-actions button,#cancel-edit { border:1px solid #475663; border-radius:8px; background:transparent; color:var(--text); padding:8px; cursor:pointer; }
+button:disabled { opacity:.6; cursor:wait; }
+#fuel-message { color:var(--muted); }
+.metric strong { overflow-wrap:anywhere; }
+@media (max-width:900px) { .form-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:600px) {
+  .ownership-head { align-items:flex-start; flex-direction:column; padding:22px; }
+  .range-summary { padding-top:18px; border-top:1px solid var(--line); width:100%; }
+  .history-card,.journal-intro,.fuel-form-card { padding:20px; }
+  .form-grid { grid-template-columns:1fr; }
+  .device-details dl div { flex-direction:column; gap:8px; }
+  .device-details dd { text-align:left; overflow-wrap:anywhere; }
 }
 @media (max-width: 600px) {
   header { height: auto; align-items: center; }
